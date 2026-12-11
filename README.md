@@ -55,7 +55,7 @@ kept in [`legacy/app.R`](legacy/app.R) for reference.
   both input and ranked proteins.
 - **Verified against the original.** An R script runs my original ranking code on three
   scenarios. The test suite checks that Omint 2.0 matches every score, every evidence entry and
-  the ranking order across about 18,000 rows, to the 5 decimals R reports.
+  the ranking order across about 18,000 rows.
 - **Production setup.** Configuration through environment variables, structured JSON logs,
   a small non-root Docker image with a health check, and CI that lints, type-checks, tests
   on Python 3.11 to 3.13 and smoke-tests the container.
@@ -282,8 +282,8 @@ pytest -m "not integration" # skip the tests that load the full dataset
 - **Parity tests**: [`scripts/generate_r_golden.R`](scripts/generate_r_golden.R) runs the
   ranking functions copied verbatim from [`legacy/app.R`](legacy/app.R) on three scenarios (protein, lipid and
   metabolite inputs with tissue filters). With `formula="legacy"`, Python matches every
-  score, every evidence entry and the ranking order of the ~18,000 R output rows, to the
-  5 decimals R reports.
+  score, every evidence entry and the ranking order of the ~18,000 R output rows (within R's 5-decimal rounding and the
+  floating-point error of the original formula).
 
 ## Fixes to the R version
 
