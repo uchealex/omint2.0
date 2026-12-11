@@ -92,9 +92,19 @@ docker compose up --build
 # MCP:        http://localhost:8000/mcp/
 ```
 
-**Deploy your own** on Render's free plan (uses [`render.yaml`](render.yaml)):
+**Deploy your own** on Render's free plan. This is how I host the live demo:
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/uchealex/omint2.0)
+1. In the [Render dashboard](https://dashboard.render.com), choose **New + → Web Service**.
+2. Connect your GitHub fork, or paste `https://github.com/uchealex/omint2.0` under
+   **Public Git Repository**.
+3. Set **Language** to **Docker**, **Branch** to `main`, and **Instance Type** to **Free**.
+   Leave Root Directory empty and keep the default Dockerfile path.
+4. Under **Advanced**, set **Health Check Path** to `/health`. Optionally add
+   `OMINT_LOG_JSON=true` for structured logs.
+5. Click **Deploy Web Service**. The first build takes a few minutes.
+
+No other configuration is needed: Omint listens on the port Render assigns (`PORT`) and
+allows its `*.onrender.com` address on the MCP endpoint automatically.
 
 **Local development** with [uv](https://docs.astral.sh/uv/):
 
