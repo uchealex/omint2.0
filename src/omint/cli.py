@@ -17,7 +17,8 @@ app = typer.Typer(help="Omint: multi-omics integration via hyperbolic network di
 @app.command()
 def serve(
     host: Annotated[str, typer.Option(envvar="OMINT_HOST")] = "127.0.0.1",
-    port: Annotated[int, typer.Option(envvar="OMINT_PORT")] = 8000,
+    # PORT is set by hosting platforms such as Render.
+    port: Annotated[int, typer.Option(envvar=["OMINT_PORT", "PORT"])] = 8000,
     workers: int = 1,
     reload: bool = False,
 ) -> None:

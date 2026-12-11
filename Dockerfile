@@ -25,13 +25,13 @@ ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
     OMINT_DATA_DIR=/app/data \
     OMINT_LOG_JSON=true \
-    OMINT_HOST=0.0.0.0 \
-    OMINT_PORT=8000
+    OMINT_HOST=0.0.0.0
 
 USER omint
+# Listens on $PORT when set (Render, Heroku-style platforms), otherwise 8000.
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-    CMD python -c "import urllib.request,sys; sys.exit(urllib.request.urlopen('http://127.0.0.1:8000/health').status != 200)"
+    CMD python -c "import os,sys,urllib.request; port = os.environ.get('PORT', '8000'); sys.exit(urllib.request.urlopen(f'http://127.0.0.1:{port}/health').status != 200)"
 
 ENTRYPOINT ["omint"]
 CMD ["serve"]

@@ -36,9 +36,12 @@ jobs:
           tags: omint:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
-      - name: Smoke test container
+      - name: Smoke test container (Render-style, listening on $PORT)
         run: |
-          docker run -d --name omint -p 8000:8000 omint:ci
+          docker run -d --name omint -e PORT=10000 -e RENDER_EXTERNAL_HOSTNAME=omint.test -p 8000:10000 omint:ci
           for i in $(seq 1 30); do curl -fs localhost:8000/health && break; sleep 1; done
           curl -fs -X POST localhost:8000/v1/rank -H 'Content-Type: application/json' \
             -d '{"omic_type":"lipid","ids":["SLM:000000347","SLM:000000505"],"limit":3}'
+          curl -fs -X POST localhost:8000/mcp/ -H 'Host: omint.test' \
+            -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"ping"}'

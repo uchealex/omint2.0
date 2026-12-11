@@ -6,6 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+from pydantic import AliasChoices, Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _REPO_DATA_DIR = Path(__file__).resolve().parents[2] / "data"
@@ -23,6 +24,20 @@ class Settings(BaseSettings):
     # An empty host list disables the check (only do that behind a trusted proxy).
     mcp_allowed_hosts: list[str] = ["127.0.0.1:*", "localhost:*", "[::1]:*"]
     mcp_allowed_origins: list[str] = ["http://127.0.0.1:*", "http://localhost:*", "http://[::1]:*"]
+    # Public hostname of a deployment (e.g. omint.onrender.com), added to the MCP allow-lists.
+    # Render provides it automatically as RENDER_EXTERNAL_HOSTNAME.
+    public_hostname: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("OMINT_PUBLIC_HOSTNAME", "RENDER_EXTERNAL_HOSTNAME"),
+    )
+
+    @model_validator(mode="after")
+    def _allow_public_hostname(self) -> Settings:
+        host = self.public_hostname
+        if host and self.mcp_allowed_hosts:
+            self.mcp_allowed_hosts = [*self.mcp_allowed_hosts, host]
+            self.mcp_allowed_origins = [*self.mcp_allowed_origins, f"https://{host}"]
+        return self
 
 
 @lru_cache

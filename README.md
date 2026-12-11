@@ -3,7 +3,7 @@
 [![CI](https://github.com/uchealex/omint2.0/actions/workflows/ci.yml/badge.svg)](https://github.com/uchealex/omint2.0/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%E2%80%933.13-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
-![Tests](https://img.shields.io/badge/tests-77%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-80%20passing-brightgreen)
 ![Coverage](https://img.shields.io/badge/coverage-97%25-brightgreen)
 
 Omint ranks **lipids, proteins and metabolites** by how close they sit to a list of entities
@@ -27,7 +27,7 @@ kept in [`legacy/app.R`](legacy/app.R) for reference.
 | **Input feedback** | unknown IDs dropped silently; `n` too large gives `NA` scores | reports IDs not in the network or removed by the tissue filter; caps `n` and warns |
 | **Results** | table and CSV download | structured JSON with per-hit evidence, CSV export, and an optional result limit |
 | **Data handling** | hard-coded absolute paths, CSV re-read on every click | validated once at startup; location set by environment variable |
-| **Quality** | no tests | 77 tests (97% coverage), strict type checking, linting, and parity tests against the R code |
+| **Quality** | no tests | 80 tests (97% coverage), strict type checking, linting, and parity tests against the R code |
 | **Deployment** | open RStudio and click "Run App" | Docker image (non-root, health-checked), docker-compose, GitHub Actions CI |
 
 ### New features in detail
@@ -85,6 +85,10 @@ docker compose up --build
 # API docs:   http://localhost:8000/docs
 # MCP:        http://localhost:8000/mcp/
 ```
+
+**Deploy your own** on Render's free plan (uses [`render.yaml`](render.yaml)):
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/uchealex/omint2.0)
 
 **Local development** with [uv](https://docs.astral.sh/uv/):
 
@@ -320,7 +324,8 @@ Environment variables (or a `.env` file, see [`.env.example`](.env.example)):
 | `OMINT_MOUNT_MCP` | `true` | Serve MCP over HTTP at `/mcp/` |
 | `OMINT_MCP_ALLOWED_HOSTS` | localhost variants | Host headers accepted by `/mcp/` (DNS-rebinding protection). Add your domain when deploying, e.g. `["omint.example.org"]`; `[]` disables the check |
 | `OMINT_MCP_ALLOWED_ORIGINS` | localhost variants | Browser origins accepted by `/mcp/` |
-| `OMINT_HOST` / `OMINT_PORT` | `127.0.0.1` / `8000` | Bind address for `omint serve` |
+| `OMINT_HOST` / `OMINT_PORT` | `127.0.0.1` / `8000` | Bind address for `omint serve`; `PORT` is also honoured (Render) |
+| `OMINT_PUBLIC_HOSTNAME` | unset | Public hostname added to the MCP allow-lists; on Render it is read from `RENDER_EXTERNAL_HOSTNAME` automatically |
 
 ## License
 
