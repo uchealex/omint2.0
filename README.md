@@ -1,5 +1,6 @@
 # Omint 2.0: multi-omics integration as an API and MCP server
 
+[![CI](https://github.com/uchealex/omint2.0/actions/workflows/ci.yml/badge.svg)](https://github.com/uchealex/omint2.0/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%E2%80%933.13-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Tests](https://img.shields.io/badge/tests-77%20passing-brightgreen)
