@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    image: omint:latest
+    ports:
+      - "8000:8000"
+    environment:
+      OMINT_LOG_LEVEL: INFO
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
