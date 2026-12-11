@@ -11,9 +11,11 @@ of one omic type. It measures closeness in a **hyperbolic embedding** of the
 lipid–metabolite–protein network that I built and published in
 [Anyaegbunam *et al.*, *Biomolecules* 2025](https://doi.org/10.3390/biom15040484).
 
-**Live demo:** [omint2-0.onrender.com](https://omint2-0.onrender.com)
-· [API docs](https://omint2-0.onrender.com/docs)
-· MCP endpoint `https://omint2-0.onrender.com/mcp/`
+[![Live demo](https://img.shields.io/badge/Live%20demo-Open%20Omint-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://omint2-0.onrender.com)
+[![API docs](https://img.shields.io/badge/API%20docs-Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)](https://omint2-0.onrender.com/docs)
+
+Try it at **[omint2-0.onrender.com](https://omint2-0.onrender.com)**. AI assistants can connect
+to the MCP endpoint at `https://omint2-0.onrender.com/mcp/`.
 <br><sub>Hosted on Render's free plan: after a period without visits, the first request takes
 about a minute while the service wakes up.</sub>
 
