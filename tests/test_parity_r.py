@@ -2,7 +2,8 @@
 
 Golden files come from ``scripts/generate_r_golden.R``, which runs the R ranking code
 verbatim on the bundled dataset. With ``formula="legacy"`` the Python port must reproduce
-every score (R rounds to 5 decimals), every evidence entry, and the ranking order.
+every score and evidence distance to the 5 decimals R reports, every evidence entity, and
+the ranking order.
 """
 
 from __future__ import annotations
@@ -76,22 +77,28 @@ def test_legacy_formula_matches_r(
     result = next(r for r in full_service.analyze(request).results if r.target_category is target)
     assert result.total == len(expected)
 
+    # R prints values rounded to 5 decimals. The legacy formula amplifies last-bit differences
+    # between math libraries (CPU/OS), so a value on a rounding boundary may round either way:
+    # compare unrounded values to R's within half a rounding step plus that platform noise.
+    tol = 0.5e-5 + 1e-8
+
     ours = {item.entity: item for item in result.items}
     assert set(ours) == set(expected["entity"])
     for row in expected.itertuples():
         item = ours[row.entity]
         assert item.score is not None
-        assert round(item.score, 5) == pytest.approx(row.score, abs=1e-12), row.entity
-        got = [(e.entity, round(e.distance, 5)) for e in item.evidence]
+        assert item.score == pytest.approx(row.score, abs=tol), row.entity
         want = parse_evidence(row.evidence)
-        assert [g[0] for g in got] == [w[0] for w in want], row.entity
-        assert [g[1] for g in got] == pytest.approx([w[1] for w in want], abs=1e-9)
+        assert [e.entity for e in item.evidence] == [w[0] for w in want], row.entity
+        assert [e.distance for e in item.evidence] == pytest.approx(
+            [w[1] for w in want], abs=tol
+        ), row.entity
 
-    # R sorts by the score rounded to 5 decimals; ours sorts by the exact value, so the
-    # rounded scores must be non-increasing and agree with R position by position.
-    rounded = [round(item.score or float("inf"), 5) for item in result.items]
-    assert rounded == sorted(rounded, reverse=True)
-    assert rounded == pytest.approx(expected["score"].tolist(), abs=1e-12)
+    # R sorts by the rounded score, ours by the exact one: position by position the scores
+    # must agree with R's sorted column, and ours must be non-increasing.
+    scores = [item.score or float("inf") for item in result.items]
+    assert scores == sorted(scores, reverse=True)
+    assert scores == pytest.approx(expected["score"].tolist(), abs=tol)
 
 
 @pytest.mark.integration

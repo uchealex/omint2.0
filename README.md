@@ -54,8 +54,8 @@ kept in [`legacy/app.R`](legacy/app.R) for reference.
 - **Multiple tissues.** Selecting several tissues keeps proteins found in any of them, for
   both input and ranked proteins.
 - **Verified against the original.** An R script runs my original ranking code on three
-  scenarios. The test suite checks that Omint 2.0 reproduces every score, every evidence entry
-  and the ranking order across about 18,000 rows.
+  scenarios. The test suite checks that Omint 2.0 matches every score, every evidence entry and
+  the ranking order across about 18,000 rows, to the 5 decimals R reports.
 - **Production setup.** Configuration through environment variables, structured JSON logs,
   a small non-root Docker image with a health check, and CI that lints, type-checks, tests
   on Python 3.11 to 3.13 and smoke-tests the container.
@@ -281,12 +281,13 @@ pytest -m "not integration" # skip the tests that load the full dataset
   (in-memory and over Streamable HTTP).
 - **Parity tests**: [`scripts/generate_r_golden.R`](scripts/generate_r_golden.R) runs the
   ranking functions copied verbatim from [`legacy/app.R`](legacy/app.R) on three scenarios (protein, lipid and
-  metabolite inputs with tissue filters). With `formula="legacy"`, Python reproduces every
-  score, every evidence entry and the ranking order of the ~18,000 R output rows.
+  metabolite inputs with tissue filters). With `formula="legacy"`, Python matches every
+  score, every evidence entry and the ranking order of the ~18,000 R output rows, to the
+  5 decimals R reports.
 
 ## Fixes to the R version
 
-Omint 2.0 reproduces my original R results exactly with `formula="legacy"`. By default it
+Omint 2.0 reproduces my original R results with `formula="legacy"`. By default it
 also fixes three problems I found while porting:
 
 1. **Numerical stability.** `cosh r₁ cosh r₂ − sinh r₁ sinh r₂ cos Δθ` subtracts two
