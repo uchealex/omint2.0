@@ -11,6 +11,12 @@ of one omic type. It measures closeness in a **hyperbolic embedding** of the
 lipid–metabolite–protein network that I built and published in
 [Anyaegbunam *et al.*, *Biomolecules* 2025](https://doi.org/10.3390/biom15040484).
 
+**Live demo:** [omint2-0.onrender.com](https://omint2-0.onrender.com)
+· [API docs](https://omint2-0.onrender.com/docs)
+· MCP endpoint `https://omint2-0.onrender.com/mcp/`
+<br><sub>Hosted on Render's free plan: after a period without visits, the first request takes
+about a minute while the service wakes up.</sub>
+
 I first released Omint as an R/Shiny app alongside the paper. Omint 2.0 is my rewrite of it
 as a production-grade Python service. Researchers can still use it through a web page, and
 now also from scripts, pipelines and AI assistants such as Claude. The original R code is
@@ -191,11 +197,13 @@ can call it as a tool.
 | resource | `omint://network/summary` | Node counts per omic type |
 | prompt | `interpret_ranking` | Template: run a ranking and interpret the top hits |
 
-**Claude Code**, over HTTP (with the container running):
+**Claude Code**, over HTTP, using my hosted instance:
 
 ```bash
-claude mcp add --transport http omint http://localhost:8000/mcp/
+claude mcp add --transport http omint https://omint2-0.onrender.com/mcp/
 ```
+
+or a local container: `claude mcp add --transport http omint http://localhost:8000/mcp/`.
 
 **Claude Desktop** (`claude_desktop_config.json`), over stdio:
 
